@@ -74,6 +74,10 @@ engine = create_engine(
     config.DATABASE_URL,
     creator=_conectar_reintentando,
     pool_pre_ping=True,
+    # Tablero de poco trafico (un puñado de usuarios, un refresh a la vez): un pool
+    # chico y explicito en vez del default de SQLAlchemy (5+10) que nadie decidio.
+    pool_size=3,
+    max_overflow=5,
 )
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
